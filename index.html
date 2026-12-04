@@ -51,12 +51,12 @@ footer{padding:40px max(5vw,16px) 60px;text-align:center;color:var(--mute);font-
   <a href="#portfolio">Portfolio</a>
   <a href="#cv">CV</a>
   <a href="#contact">Contact</a>
-  <a class="pdf" href="LukasYunge_Portfolio.pdf" target="_blank" rel="noopener">Portfolio PDF ↗</a>
+  <a class="pdf" href="LukasYunge_Portfolio.pdf?v=4" target="_blank" rel="noopener">Portfolio PDF ↗</a>
   <a class="pdf" style="margin-left:0" href="LukasYunge_CV.pdf" target="_blank" rel="noopener">CV PDF ↗</a>
 </div></nav>
 
 <section id="portfolio">
-  <h2>Portfolio. <a href="LukasYunge_Portfolio.pdf" target="_blank" rel="noopener">2026 · 17 pages</a></h2>
+  <h2>Portfolio. <a href="LukasYunge_Portfolio.pdf?v=4" target="_blank" rel="noopener">2026 · 17 pages</a></h2>
   <div class="pages" id="pp"></div>
 </section>
 
@@ -81,7 +81,7 @@ footer{padding:40px max(5vw,16px) 60px;text-align:center;color:var(--mute);font-
   pp.innerHTML=Array.from({length:n},(_,i)=>{
     const k=String(i+1).padStart(2,'0');
     const ls=(links[i+1]||[]).map(l=>{const ext=!l.u.startsWith('mailto:');return `<a href="${l.u}"${ext?' target="_blank" rel="noopener"':''} aria-label="${l.u.replace(/^mailto:/,'')}" style="left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%"></a>`}).join('');
-    return `<div class="pg"><img src="${k}.jpg" alt="Portfolio page ${i+1}" width="1800" height="2550" ${i>1?'loading="lazy"':''}>${ls}</div>`;
+    return `<div class="pg"><img src="${k}.jpg?v=4" alt="Portfolio page ${i+1}" width="1800" height="2550" ${i>1?'loading="lazy"':''}>${ls}</div>`;
   }).join('');
 }
 </script>
