@@ -12,8 +12,7 @@
    PICTURE: the pages themselves, large, one after another
    COLOUR/TYPE: portfolio sage ground, ink black; Courier Prime titles + Plex Mono
    LAYOUT: name + links, then pages stacked, CV, contact */
-:root{color-scheme:light dark;--bg:light-dark(#eef3e6,#171a14);--ink:light-dark(#1d1d1b,#e9eee0);--mute:light-dark(#5d6158,#a3a99a);--line:light-dark(#1d1d1b,#e9eee0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#eef7e6;--ink:#1d1d1b;--mute:#5d6158;--line:#1d1d1b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Mono",ui-monospace,monospace;overflow-x:clip}
@@ -29,8 +28,13 @@ nav a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 section{max-width:980px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
 h2{font:400 clamp(26px,4vw,36px)/1.1 "Courier Prime",monospace;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
 h2 a{font:14px "IBM Plex Mono",monospace;color:var(--mute)}
-.pages{display:grid;gap:clamp(20px,3vw,40px)}
-.pages img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -18px rgba(0,0,0,.35)}
+.pages{display:grid;gap:0}
+.pg{position:relative}
+.pg img{display:block;width:100%;height:auto}
+.pg a{position:absolute;border-radius:2px;transition:background .15s}
+.pg a:hover{background:rgba(29,29,27,.08)}
+.pg a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#cv .pages img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -18px rgba(0,0,0,.35)}
 .contact{display:grid;gap:6px;font-size:17px}
 .contact span{color:var(--mute)}
 footer{padding:40px max(5vw,16px) 60px;text-align:center;color:var(--mute);font-size:13px}
@@ -52,7 +56,7 @@ footer{padding:40px max(5vw,16px) 60px;text-align:center;color:var(--mute);font-
 </div></nav>
 
 <section id="portfolio">
-  <h2>Portfolio. <a href="LukasYunge_Portfolio.pdf" target="_blank" rel="noopener">2026 · 16 pages</a></h2>
+  <h2>Portfolio. <a href="LukasYunge_Portfolio.pdf" target="_blank" rel="noopener">2026 · 17 pages</a></h2>
   <div class="pages" id="pp"></div>
 </section>
 
@@ -72,10 +76,12 @@ footer{padding:40px max(5vw,16px) 60px;text-align:center;color:var(--mute);font-
 <footer>Lukas Yunge Rozas · 2026</footer>
 <script>
 {
-  const n=16, pp=document.getElementById('pp');
+  const links={"1": [], "2": [{"u": "mailto:lukas.yunge10@gmail.com", "x": 49.34, "y": 84.45, "w": 24.31, "h": 2.06}, {"u": "https://www.instagram.com/lukasbyr_/", "x": 49.34, "y": 85.88, "w": 24.31, "h": 2.06}], "3": [], "4": [{"u": "https://www.archdaily.com/es/1182178/atalaya-refugio-outdoor", "x": 8.16, "y": 63.45, "w": 36.91, "h": 2.32}, {"u": "https://www.instagram.com/kalespa/", "x": 50.47, "y": 76.79, "w": 27.35, "h": 2.07}], "5": [], "6": [], "7": [], "8": [], "9": [{"u": "https://github.com/form4tic/banca-1", "x": 9.37, "y": 90.37, "w": 27.35, "h": 2.07}], "10": [{"u": "https://www.youtube.com/watch?v=Ugr3O-EFZ3Y&pp=ygUQZm9ybWFzIGFmZWN0aXZhcw%3D%3D", "x": 10.25, "y": 91.42, "w": 15.87, "h": 1.97}], "11": [{"u": "https://www.instagram.com/form4tic/", "x": 46.78, "y": 93.66, "w": 29.38, "h": 2.06}], "12": [{"u": "https://open.spotify.com/episode/0VwJXXB0sVIieGvfKKDuVZ?si=f9eac9ac081241c7", "x": 43.89, "y": 85.96, "w": 25.33, "h": 2.06}, {"u": "https://www.youtube.com/watch?v=k0uVuRyqZUU", "x": 52.88, "y": 54.3, "w": 14.18, "h": 2.06}], "13": [], "14": [{"u": "https://www.youtube.com/watch?v=L-e-CqzFjI4", "x": 13.83, "y": 67.84, "w": 15.2, "h": 2.06}], "15": [{"u": "https://www.madera21.cl/proyecto-que-fabrica-bicicletas-a-partir-de-nudos-de-madera-de-nogal-obtuvo-el-primer-lugar-del-xi-concurso-de-diseno/", "x": 17.12, "y": 92.64, "w": 6.08, "h": 2.06}], "16": [], "17": []};
+  const n=17, pp=document.getElementById('pp');
   pp.innerHTML=Array.from({length:n},(_,i)=>{
     const k=String(i+1).padStart(2,'0');
-    return `<img src="${k}.jpg" alt="Portfolio page ${i+1}" width="1800" height="2546" ${i>1?'loading="lazy"':''}>`;
+    const ls=(links[i+1]||[]).map(l=>{const ext=!l.u.startsWith('mailto:');return `<a href="${l.u}"${ext?' target="_blank" rel="noopener"':''} aria-label="${l.u.replace(/^mailto:/,'')}" style="left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%"></a>`}).join('');
+    return `<div class="pg"><img src="${k}.jpg" alt="Portfolio page ${i+1}" width="1800" height="2550" ${i>1?'loading="lazy"':''}>${ls}</div>`;
   }).join('');
 }
 </script>
